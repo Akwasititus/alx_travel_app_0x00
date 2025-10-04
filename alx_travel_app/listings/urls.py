@@ -1,6 +1,14 @@
-from django.urls import path
-from . import views
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
+from .views import BookingViewset, ListingViewset
+
+
+router = DefaultRouter()
+router.register(r'bookings', BookingViewset, basename='bookings')
+router.register(r'listings', ListingViewset, basename='listings')
 
 urlpatterns = [
-    path('listings/', views.listings_list, name='listings-list'),
+    path('', include(router.urls)),
 ]
+

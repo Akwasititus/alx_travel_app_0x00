@@ -1,17 +1,13 @@
-from django.shortcuts import render
+from rest_framework import viewsets
 
-# Create your views here.
+from .serializers import ListingsSerializer, BookingSerializer
+from .models import Listings, Booking
 
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
 
-@api_view(['GET'])
-def listings_list(request):
-    """
-    Returns a list of all travel listings.
-    """
-    data = [
-        {'id': 1, 'title': 'Beautiful Beach House', 'location': 'Mombasa'},
-        {'id': 2, 'title': 'Mountain Cabin', 'location': 'Nairobi'},
-    ]
-    return Response(data)
+class ListingViewset(viewsets.ModelViewSet):
+    queryset = Listings.objects.all()
+    serializer_class = ListingsSerializer
+
+class BookingViewset(viewsets.ModelViewSet):
+    queryset = Booking.objects.all()
+    serializer_class = BookingSerializer
